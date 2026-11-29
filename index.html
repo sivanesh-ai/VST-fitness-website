@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VST Fitness World – Train Harder, Live Stronger</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="site-config.js"></script>
+  <style>
+    /* ==============================================================
+       HOME PAGE EXACT REPLICA (Target: 1672px x 941px)
+       ============================================================== */
+
+    /* -------------------------------------------------------------- HERO */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 384px; /* y: 78px -> 462px */
+      background: var(--clr-bg);
+      overflow: hidden;
+    }
+
+    /* 1. HERO RIGHT PHOTO */
+    .hero-photo-wrap {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 65%;
+      height: 384px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 200px);
+      mask-image: linear-gradient(to right, transparent 0%, black 200px);
+    }
+
+    .hero-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+      image-rendering: auto;
+      display: block;
+    }
+
+    .hero-photo-mobile {
+      display: none;
+    }
+
+    /* 3. HERO LEFT TEXT BLOCK */
+    .hero-container {
+      position: relative;
+      height: 100%;
+      max-width: 1672px;
+      margin: 0 auto;
+      padding: 68px var(--gap) 0 var(--gap);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      pointer-events: auto;
+    }
+
+    .hero-label {
+      font-family: var(--ff-heading);
+      font-size: 14.5px;
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      color: var(--clr-orange);
+      margin-bottom: 12px;
+    }
+
+    .hero-h1 {
+      font-family: var(--ff-heading);
+      font-size: 63px;
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1.02;
+      text-transform: uppercase;
+      color: var(--clr-white);
+      letter-spacing: -0.01em;
+      margin-bottom: 18px;
+    }
+
+    .hero-h1 .orange {
+      color: var(--clr-orange);
+    }
+
+    .hero-sub {
+      font-family: var(--ff-body);
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--clr-muted);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-sub .bar {
+      color: rgba(255, 255, 255, 0.35);
+      font-weight: 300;
+    }
+
+    .hero-btns {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .hero-btns .btn-primary {
+      padding: 14px 34px;
+      font-size: 15.5px;
+    }
+
+    .hero-btns .btn-outline {
+      padding: 13.5px 32px;
+      font-size: 15.5px;
+    }
+
+    /* -------------------------------------------------------------- FEATURE STRIP */
+    .feat-strip {
+      width: 100%;
+      height: 103px; /* y: 462px -> 565px */
+      background: var(--clr-bg-feat);
+      border-top: 1px solid var(--clr-border-dark);
+      border-bottom: 1px solid var(--clr-border-dark);
+      display: flex;
+      align-items: center;
+    }
+
+    .feat-container {
+      width: 100%;
+      max-width: 1672px;
+      margin: 0 auto;
+      padding: 0 var(--gap);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+    }
+
+    .feat-col {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      position: relative;
+      padding: 0 20px;
+    }
+
+    .feat-col:first-child { padding-left: 0; }
+    .feat-col:last-child  { padding-right: 0; }
+
+    .feat-col:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 52px;
+      width: 1px;
+      background: var(--clr-border-dark);
+    }
+
+    .feat-icon {
+      color: var(--clr-orange);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+    }
+
+    .feat-title {
+      display: block;
+      font-family: var(--ff-heading);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--clr-white);
+      line-height: 1.25;
+    }
+
+    .feat-desc {
+      display: block;
+      font-family: var(--ff-body);
+      font-size: 12.5px;
+      color: var(--clr-sub-grey);
+      margin-top: 3px;
+    }
+
+    /* -------------------------------------------------------------- ABOUT SECTION */
+    .about-sec {
+      position: relative;
+      width: 100%;
+      height: 376px; /* y: 565px -> 941px */
+      background: var(--clr-bg);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Orange diagonal accent lines strictly confined to the far right edge behind text */
+    .about-sec::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 200px;
+      height: 376px;
+      background: linear-gradient(
+        -45deg,
+        transparent 65%,
+        rgba(255, 151, 0, 0.75) 66.2%,
+        transparent 67.4%,
+        transparent 80%,
+        rgba(255, 151, 0, 0.65) 81.2%,
+        transparent 82.4%
+      );
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.6;
+    }
+
+    .about-container {
+      position: relative;
+      width: 100%;
+      max-width: 1672px;
+      margin: 0 auto;
+      padding: 0 var(--gap);
+      display: flex;
+      align-items: center;
+      gap: 52px;
+      z-index: 3;
+    }
+
+    .about-photo-wrap {
+      flex: 0 0 766px;
+      width: 766px;
+      height: 310px;
+      border-radius: var(--r-card);
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 151, 0, 0.45);
+      box-shadow: 0 0 35px rgba(255, 151, 0, 0.08);
+      flex-shrink: 0;
+    }
+
+    .about-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(1.04) contrast(1.04);
+    }
+
+    .about-text {
+      flex: 1;
+      max-width: 630px;
+      position: relative;
+      z-index: 4;
+    }
+
+    .about-label {
+      font-family: var(--ff-heading);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      color: var(--clr-orange);
+      margin-bottom: 8px;
+    }
+
+    .about-h2 {
+      font-family: var(--ff-heading);
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--clr-white);
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      margin-bottom: 12px;
+    }
+
+    .about-p {
+      font-family: var(--ff-body);
+      font-size: 15px;
+      line-height: 1.68;
+      color: var(--clr-muted);
+      margin-bottom: 24px;
+    }
+
+    .about-stats {
+      display: flex;
+      align-items: center;
+    }
+
+    .about-stat {
+      display: flex;
+      flex-direction: column;
+      padding-right: 56px;
+      margin-right: 56px;
+      position: relative;
+    }
+
+    .about-stat:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 48px;
+      width: 1px;
+      background: var(--clr-border-dark);
+    }
+
+    .about-stat:last-child {
+      padding-right: 0;
+      margin-right: 0;
+    }
+
+    .about-stat-num {
+      font-family: var(--ff-heading);
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--clr-orange);
+      line-height: 1;
+    }
+
+    .about-stat-lbl {
+      font-family: var(--ff-body);
+      font-size: 13.5px;
+      color: var(--clr-muted);
+      margin-top: 4px;
+      white-space: nowrap;
+    }
+
+    /* -------------------------------------------------------------- RESPONSIVE QUERIES */
+    @media (max-width: 1400px) {
+      .hero-photo-wrap { width: 60%; }
+      .about-photo-wrap { flex: 0 0 50%; width: 50%; }
+    }
+
+    @media (max-width: 1024px) {
+      .hero { height: auto; padding: 50px 0 60px; }
+      .hero-photo-wrap { display: none; }
+      .hero-container { padding: 0 20px; }
+
+      /* Mobile hero photo banner under the headline */
+      .hero-photo-mobile {
+        display: block;
+        width: 100%;
+        margin-top: 28px;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .hero-photo-mobile-img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+        image-rendering: auto;
+      }
+
+      .feat-strip { height: auto; padding: 24px 0; }
+      .feat-container { grid-template-columns: repeat(2, 1fr); gap: 24px; padding: 0 20px; }
+      .feat-col:not(:last-child)::after { display: none; }
+      .about-sec { height: auto; padding: 50px 0; }
+      .about-container { flex-direction: column; padding: 0 20px; }
+      .about-photo-wrap { width: 100%; height: 320px; flex: auto; }
+      .about-h2 { font-size: 30px; }
+    }
+
+    @media (max-width: 640px) {
+      .feat-container { grid-template-columns: 1fr; }
+      .hero-h1 { font-size: 38px; }
+      .hero-btns { flex-direction: column; align-items: flex-start; }
+      .about-stats { flex-wrap: wrap; gap: 20px; }
+      .about-stat:not(:last-child)::after { display: none; }
+      .about-photo-wrap { height: 230px; }
+      .about-h2 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================ NAVBAR -->
+  <header class="navbar">
+    <a class="nav-brand" href="index.html">
+      <img class="nav-logo" src="assets/hero-main.png" alt="VST Logo">
+      <div class="nav-wordmark">
+        <span class="nav-wordmark-vst">VST</span>
+        <span class="nav-wordmark-sub">FITNESS WORLD</span>
+      </div>
+    </a>
+
+    <nav>
+      <ul class="nav-links" id="navMenu">
+        <li><a class="nav-link active" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="programs.html">Programs</a></li>
+        <li><a class="nav-link" href="trainers.html">Trainers</a></li>
+        <li><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <a class="nav-cta" href="trainers.html#membership">Join Now &rarr;</a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- ============================================================ HERO -->
+  <section class="hero">
+    <!-- Hero Right Photo with 200px Left Fade -->
+    <div class="hero-photo-wrap" aria-hidden="true">
+      <img class="hero-photo-img" src="assets/hero-photo.jpg" alt="" width="1024" height="341" decoding="async" fetchpriority="high">
+    </div>
+
+    <!-- Left side content -->
+    <div class="hero-container">
+      <div class="hero-content">
+        <p class="hero-label">VST FITNESS WORLD</p>
+        <h1 class="hero-h1">
+          TRAIN HARDER<br>
+          LIVE <span class="orange">STRONGER</span>
+        </h1>
+        <div class="hero-sub">
+          <span>Modern Gym</span>
+          <span class="bar">|</span>
+          <span>Expert Trainers</span>
+          <span class="bar">|</span>
+          <span>Personalized Programs</span>
+        </div>
+        <div class="hero-btns">
+          <a class="btn btn-primary" href="trainers.html#membership">Join Now &rarr;</a>
+          <a class="btn btn-outline" href="programs.html">Explore Programs</a>
+        </div>
+
+        <!-- Mobile hero photo banner under headline -->
+        <div class="hero-photo-mobile">
+          <img class="hero-photo-mobile-img" src="assets/hero-photo.jpg" alt="VST Fitness World" width="1024" height="341" decoding="async" fetchpriority="high">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ FEATURE STRIP -->
+  <section class="feat-strip">
+    <div class="feat-container">
+
+      <!-- 1. Modern Equipment -->
+      <div class="feat-col">
+        <div class="feat-icon">
+          <svg width="46" height="46" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 18h4v10H6z"/>
+            <path d="M36 18h4v10h-4z"/>
+            <path d="M10 20h4v6h-4z"/>
+            <path d="M32 20h4v6h-4z"/>
+            <line x1="14" y1="23" x2="32" y2="23"/>
+          </svg>
+        </div>
+        <div>
+          <span class="feat-title">Modern Equipment</span>
+          <span class="feat-desc">Top-class machines</span>
+        </div>
+      </div>
+
+      <!-- 2. Expert Trainers -->
+      <div class="feat-col">
+        <div class="feat-icon">
+          <svg width="46" height="46" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="23" cy="14" r="6"/>
+            <path d="M10 34c0-6 6-9 13-9s13 3 13 9"/>
+            <circle cx="23" cy="33" r="5" fill="var(--clr-bg-feat)"/>
+            <path d="M21 33l1.5 1.5 3-3"/>
+          </svg>
+        </div>
+        <div>
+          <span class="feat-title">Expert Trainers</span>
+          <span class="feat-desc">Certified &amp; Experienced</span>
+        </div>
+      </div>
+
+      <!-- 3. Custom Programs -->
+      <div class="feat-col">
+        <div class="feat-icon">
+          <svg width="46" height="46" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="23" cy="23" r="16"/>
+            <circle cx="23" cy="23" r="10"/>
+            <circle cx="23" cy="23" r="4"/>
+            <line x1="31" y1="15" x2="37" y2="9"/>
+            <path d="M32 9h5v5"/>
+          </svg>
+        </div>
+        <div>
+          <span class="feat-title">Custom Programs</span>
+          <span class="feat-desc">For all fitness goals</span>
+        </div>
+      </div>
+
+      <!-- 4. Clean & Safe -->
+      <div class="feat-col">
+        <div class="feat-icon">
+          <svg width="46" height="46" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 23C9 15 15 8 23 8s14 7 14 15c0 9-7 14-14 15-8-1-14-6-14-15z"/>
+            <path d="M23 12v19"/>
+            <path d="M17 17l6 6 6-6"/>
+          </svg>
+        </div>
+        <div>
+          <span class="feat-title">Clean &amp; Safe</span>
+          <span class="feat-desc">Hygienic environment</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================ ABOUT SECTION -->
+  <section class="about-sec" id="about">
+    <div class="about-container">
+
+      <!-- Left: REAL gym photo in rounded frame -->
+      <div class="about-photo-wrap">
+        <img src="assets/gym-real.jpg" alt="VST Fitness World real gym interior">
+      </div>
+
+      <!-- Right: text & stats (cleanly placed above background) -->
+      <div class="about-text">
+        <p class="about-label">ABOUT US</p>
+        <h2 class="about-h2">VST FITNESS WORLD</h2>
+        <p class="about-p">
+          A premium fitness destination built for everyone — from beginners to athletes.
+          At VST Fitness World, we focus on strength, transformation and a healthier lifestyle.
+        </p>
+
+        <div class="about-stats">
+          <div class="about-stat">
+            <span class="about-stat-num">500+</span>
+            <span class="about-stat-lbl">Happy Members</span>
+          </div>
+          <div class="about-stat">
+            <span class="about-stat-num">10+</span>
+            <span class="about-stat-lbl">Expert Trainers</span>
+          </div>
+          <div class="about-stat">
+            <span class="about-stat-num">5+</span>
+            <span class="about-stat-lbl">Training Programs</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================ FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo" src="assets/logo-hd.png" alt="VST Fitness World logo" width="56" height="56">
+        <div class="footer-wordmark">
+          <div class="footer-vst">VST</div>
+          <div class="footer-name">FITNESS WORLD</div>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="programs.html">Programs</a>
+        <a href="trainers.html">Trainers</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <p class="footer-copy">&copy; 2026 <strong>VST Fitness World</strong>. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('navToggle').addEventListener('click', function () {
+      document.getElementById('navMenu').classList.toggle('open');
+    });
+  </script>
+</body>
+</html>

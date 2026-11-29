@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery – VST Fitness World</title>
+  <meta name="description" content="Step inside VST Fitness World. Cinematic gallery of our premium strength floors, cardio zone, reception, and high-performance equipment.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script src="site-config.js"></script>
+</head>
+<body class="gallery-page">
+
+  <!-- ============================================================ NAVBAR -->
+  <header class="navbar">
+    <a class="nav-brand" href="index.html">
+      <img class="nav-logo" src="assets/logo-hd.png" alt="VST Fitness World logo">
+      <div class="nav-wordmark">
+        <span class="nav-wordmark-vst">VST</span>
+        <span class="nav-wordmark-sub">FITNESS WORLD</span>
+      </div>
+    </a>
+    <nav>
+      <ul class="nav-links" id="navMenu">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="programs.html">Programs</a></li>
+        <li><a class="nav-link" href="trainers.html">Trainers</a></li>
+        <li><a class="nav-link active" href="gallery.html">Gallery</a></li>
+        <li><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="trainers.html#membership">Join Now &rarr;</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- ============================================================ CINEMATIC HERO -->
+  <section class="gallery-hero" aria-label="Gallery Hero">
+    <!-- Drifting Ken Burns Photo Background -->
+    <div class="gallery-hero-bg" aria-hidden="true">
+      <img class="gallery-hero-bg-img" src="assets/gallery/gallery-02.jpg" alt="" fetchpriority="high" width="1024" height="576">
+    </div>
+
+    <!-- Smooth gradient overlays (left fade into #020202) -->
+    <div class="gallery-hero-overlay" aria-hidden="true"></div>
+
+    <div class="gallery-hero-container">
+      <div class="gallery-hero-label">
+        OUR GALLERY
+        <span class="dash"></span>
+      </div>
+      <h1 class="gallery-hero-h1">
+        INSIDE <span class="orange">VST</span>
+      </h1>
+      <p class="gallery-hero-sub">
+        Step inside VST Fitness World. Experience world-class strength floors, cardio suites, and luxury amenities built for transformation.
+      </p>
+      <div class="gallery-hero-ctas">
+        <button id="btnHeroPlayTour" class="btn-play-tour" type="button" aria-label="Start gallery tour slideshow">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M4 2.5v11l9-5.5-9-5.5z"/>
+          </svg>
+          Play Tour
+        </button>
+      </div>
+      <div class="gallery-hero-counter" aria-label="Gallery contains 8 photos">
+        08 Photos
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ FILTER TABS -->
+  <section class="gallery-filter-sec" aria-label="Gallery category filters">
+    <div class="filter-bar" role="tablist">
+      <div class="filter-indicator" id="filterIndicator" aria-hidden="true"></div>
+      <button class="filter-tab-btn active" role="tab" aria-selected="true" data-filter="all">All</button>
+      <button class="filter-tab-btn" role="tab" aria-selected="false" data-filter="strength">Strength</button>
+      <button class="filter-tab-btn" role="tab" aria-selected="false" data-filter="cardio">Cardio</button>
+      <button class="filter-tab-btn" role="tab" aria-selected="false" data-filter="lobby">Lobby</button>
+    </div>
+  </section>
+
+  <!-- ============================================================ BENTO GRID -->
+  <main class="gallery-grid-sec" aria-label="Photo Gallery Bento Grid">
+    <div class="bento-grid" id="bentoGrid">
+
+      <!-- Tile 1: Photo 02 - Main Floor (2x2 Span) -->
+      <article class="bento-tile" data-id="02" data-index="1" data-category="strength" role="button" tabindex="0" aria-label="View photo: Main training floor">
+        <img class="bento-tile-img" src="assets/gallery/gallery-02-thumb.jpg" alt="Main training floor" width="900" height="506" loading="eager" fetchpriority="high">
+        <div class="bento-tile-overlay">
+          <div class="bento-overlay-top">
+            <span class="bento-zone-tag">MAIN FLOOR</span>
+            <span class="bento-view-arrow" aria-hidden="true">&nearr;</span>
+          </div>
+          <div class="bento-caption">Main training floor</div>
+        </div>
+      </article>
+
+      <!-- Tile 2: Photo 07 - Reception (2x1 Span) -->
+      <article class="bento-tile" data-id="07" data-index="6" data-category="lobby" role="button" tabindex="0" aria-label="View photo: Reception">
+        <img class="bento-tile-img" src="assets/gallery/gallery-07-thumb.jpg" alt="Reception" width="900" height="505" loading="eager">
+        <div class="bento-tile-overlay">
+          <div class="bento-overlay-top">
+            <span class="bento-zone-tag">LOBBY &amp; RECEPTION</span>
+            <span class="bento-view-arrow" aria-hidden="true">&nearr;</span>
+          </div>
+          <div class="bento-caption">Reception</div>
+        </div>
+      </article>
+
+      <!-- Tile 3: Photo 06 - Power Rack & Leg Zone (2x1 Span) -->
+      <article class="bento-tile" data-id="06" data-index="5" data-category="strength" role="button" tabindex="0" aria-label="View photo: Power rack and leg zone">
+        <img class="bento-tile-img" src="assets/gallery/gallery-06-thumb.jpg" alt="Power rack and leg zone" width="900" height="506" loading="eager">
+        <div class="bento-tile-overlay">
+          <div class="bento-overlay-top">
+            <span class="bento-zone-tag">POWER &amp; LEG ZONE</span>
+            <span class="bento-view-arrow" aria-hidden="true">&nearr;</span>
+          </div>
+          <div class="bento-caption">Power rack and leg zone</div>
+        </div>
+      </article>
+
+      <!-- Tile 4: Photo 04 - Strength Machines (2x1 Span) -->
+      <article class="bento-tile" data-id="04" data-index="3" data-category="strength" role="button" tabindex="0" aria-label="View photo: Plate-loaded strength machines">
+        <img class="bento-tile-img" src="assets/gallery/gallery-04-thumb.jpg" alt="Plate-loaded strength machines" width="900" height="675" loading="lazy" decoding="async">
+        <div class="bento-tile-overlay">
+          <div class="bento-overlay-top">
+            <span class="bento-zone-tag">STRENGTH MACHINES</span>
+            <span class="bento-view-arrow" aria-hidden="true">&nearr;</span>
+          </div>
+          <div class="bento-caption">Plate-loaded strength machines</div>
+        </div>
+      </article>
+
+      <!-- Tile 5: Photo 01 - Dumbbell Rack (1x1 Span) -->
+      <article class="bento-tile" data-id="01" data-index="0" data-category="strength" role="button" tabindex="0" aria-label="View photo: Dumbbell rack, 10 to 25">
+        <img class="bento-tile-img" src="assets/gallery/gallery-01-thumb.jpg" alt="Dumbbell rack, 10 to 25" width="900" height="506" loading="lazy" decoding="async">
+        <div class="bento-tile-overlay">
+          <div class="bento-overlay-top">
+            <span class="bento-zone-tag">FREE WEIGHTS</span>
+            <span class="bento-view-arrow" aria-hidden="true">&nearr;</span>
+          </div>
+          <div class="bento-caption">Dumbbell rack, 10 to 25</div>
+        </div>
+      </article>
+
+      <!-- Tile 6: Photo 03 - Cardio Area (1x1 Span) -->
+      <article class="bento-tile" data-id="03" data-index="2" data-category="cardio" role="button" tabindex="0" aria-label="View photo: Cardio area">
+        <img class="bento-tile-img" src="assets/gallery/gallery-03-thumb.jpg" alt="Cardio area" width="900" height="432" loading="lazy" decoding="async">
+        <div class="bento-tile-overlay">
+          <div class="bento-overlay-top">
+            <span class="bento-zone-tag">CARDIO AREA</span>
+            <span class="bento-view-arrow" aria-hidden="true">&nearr;</span>
+          </div>
+          <div class="bento-caption">Cardio area</div>
+        </div>
+      </article>
+
+      <!-- Tile 7: Photo 05 - Cable Station & Benches (2x1 Span) -->
+      <article class="bento-tile" data-id="05" data-index="4" data-category="strength" role="button" tabindex="0" aria-label="View photo: Cable station and adjustable benches">
+        <img class="bento-tile-img" src="assets/gallery/gallery-05-thumb.jpg" alt="Cable station and adjustable benches" width="900" height="506" loading="lazy" decoding="async">
+        <div class="bento-tile-overlay">
+          <div class="bento-overlay-top">
+            <span class="bento-zone-tag">CABLES &amp; BENCHES</span>
+            <span class="bento-view-arrow" aria-hidden="true">&nearr;</span>
+          </div>
+          <div class="bento-caption">Cable station and adjustable benches</div>
+        </div>
+      </article>
+
+      <!-- Tile 8: Photo 08 - Spin & Air Bikes (2x1 Span) -->
+      <article class="bento-tile" data-id="08" data-index="7" data-category="cardio" role="button" tabindex="0" aria-label="View photo: Spin and air bikes">
+        <img class="bento-tile-img" src="assets/gallery/gallery-08-thumb.jpg" alt="Spin and air bikes" width="900" height="506" loading="lazy" decoding="async">
+        <div class="bento-tile-overlay">
+          <div class="bento-overlay-top">
+            <span class="bento-zone-tag">BIKES &amp; HIIT</span>
+            <span class="bento-view-arrow" aria-hidden="true">&nearr;</span>
+          </div>
+          <div class="bento-caption">Spin and air bikes</div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- ============================================================ ZONE INDEX STRIP -->
+  <section class="zone-index-sec" aria-label="Browse photos by zone">
+    <div class="zone-index-label">EXPLORE BY ZONE</div>
+    <div class="zone-chips-row">
+      <button class="zone-chip" type="button" data-target-id="07" aria-label="Jump to Reception photo">
+        <span class="chip-num">01</span> Reception
+      </button>
+      <button class="zone-chip" type="button" data-target-id="02" aria-label="Jump to Main Floor photo">
+        <span class="chip-num">02</span> Main Floor
+      </button>
+      <button class="zone-chip" type="button" data-target-id="03" aria-label="Jump to Cardio photo">
+        <span class="chip-num">03</span> Cardio
+      </button>
+      <button class="zone-chip" type="button" data-target-id="04" aria-label="Jump to Machines photo">
+        <span class="chip-num">04</span> Machines
+      </button>
+      <button class="zone-chip" type="button" data-target-id="05" aria-label="Jump to Cables and Benches photo">
+        <span class="chip-num">05</span> Cables &amp; Benches
+      </button>
+      <button class="zone-chip" type="button" data-target-id="06" aria-label="Jump to Power and Leg Zone photo">
+        <span class="chip-num">06</span> Power &amp; Leg Zone
+      </button>
+    </div>
+  </section>
+
+
+  <!-- ============================================================ LIGHTBOX -->
+  <div id="galleryLightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Photo gallery lightbox" tabindex="-1">
+    <div class="lightbox-backdrop"></div>
+
+    <div class="lightbox-content">
+      <!-- Top Bar -->
+      <div class="lightbox-topbar">
+        <div class="lightbox-meta">
+          <span class="lightbox-counter" id="lightboxCounter">01 / 08</span>
+          <span class="lightbox-meta-divider" aria-hidden="true"></span>
+          <span class="lightbox-zone" id="lightboxZone">MAIN FLOOR</span>
+          <span class="lightbox-meta-divider" aria-hidden="true"></span>
+          <span class="lightbox-caption" id="lightboxCaption">Main training floor</span>
+        </div>
+
+        <div class="lightbox-actions">
+          <button id="btnTourToggle" class="lb-btn lb-btn-tour" type="button" aria-label="Start tour slideshow">
+            <span class="tour-icon">&#9654;</span>
+            <span class="tour-label">Play Tour</span>
+          </button>
+          <button id="btnZoomToggle" class="lb-btn lb-btn-zoom" type="button" aria-label="Zoom image 2x">
+            <span class="zoom-icon">&#128269;+</span>
+            <span class="zoom-label">2x</span>
+          </button>
+          <button id="lightboxClose" class="lb-btn lb-close" type="button" aria-label="Close lightbox">
+            &times;
+          </button>
+        </div>
+      </div>
+
+      <!-- Thin Orange Tour Progress Bar -->
+      <div class="lightbox-progress" id="lightboxProgress">
+        <div class="lightbox-progress-bar" id="lightboxProgressBar"></div>
+      </div>
+
+      <!-- Main Stage -->
+      <div class="lightbox-stage" id="lightboxStage">
+        <button id="lightboxPrev" class="lb-arrow lb-prev" type="button" aria-label="Previous photo">
+          &#10094;
+        </button>
+
+        <div class="lightbox-img-wrap">
+          <img id="lightboxImg" class="lightbox-img" src="assets/gallery/gallery-02.jpg" alt="Main training floor">
+        </div>
+
+        <button id="lightboxNext" class="lb-arrow lb-next" type="button" aria-label="Next photo">
+          &#10095;
+        </button>
+      </div>
+
+      <!-- Bottom Filmstrip -->
+      <div class="lightbox-filmstrip-wrap">
+        <div class="lightbox-filmstrip" id="lightboxFilmstrip" role="tablist" aria-label="Photo thumbnails">
+          <!-- Injected dynamically by gallery.js -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo" src="assets/logo-hd.png" alt="VST Fitness World logo" width="56" height="56">
+        <div class="footer-wordmark">
+          <div class="footer-vst">VST</div>
+          <div class="footer-name">FITNESS WORLD</div>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="programs.html">Programs</a>
+        <a href="trainers.html">Trainers</a>
+        <a href="gallery.html" class="active">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <p class="footer-copy">
+        &copy; <span id="yr"></span> <strong>VST Fitness World</strong>. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ============================================================ SCRIPTS -->
+  <script src="gallery.js"></script>
+</body>
+</html>

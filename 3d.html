@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Tour – VST Fitness World</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="site-config.js"></script>
+  <style>
+  /* ================================================================== 3D PAGE STYLES */
+
+  /* Full-height layout: navbar + toolbar + canvas fills viewport */
+  .viewer-wrap {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-top: 64px;
+    background: var(--clr-bg);
+  }
+
+  /* ---- Toolbar ---- */
+  .viewer-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px var(--gap);
+    background: var(--clr-bg2);
+    border-bottom: 1px solid var(--clr-gold-border);
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+
+  .toolbar-title {
+    font-family: var(--ff-heading);
+    font-size: 20px;
+    letter-spacing: .05em;
+    color: var(--clr-white);
+    white-space: nowrap;
+  }
+  .toolbar-title span { color: var(--clr-gold); }
+
+  /* Floor selector */
+  .floor-selector { display: flex; gap: 8px; }
+  .floor-btn {
+    padding: 8px 20px;
+    border-radius: var(--r-btn);
+    font-family: var(--ff-body);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--clr-gold-border);
+    background: transparent;
+    color: var(--clr-muted);
+    transition: all var(--ease);
+  }
+  .floor-btn:hover,
+  .floor-btn.active {
+    background: var(--clr-gold);
+    color: #000;
+    border-color: var(--clr-gold);
+  }
+
+  /* Controls hint */
+  .viewer-hints {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+  .viewer-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--clr-muted);
+  }
+
+  /* ---- Canvas area ---- */
+  .viewer-canvas {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+  }
+  #threeCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Placeholder overlay (Part 2/3 will remove this) */
+  .viewer-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    text-align: center;
+    padding: 32px;
+    pointer-events: none;
+  }
+  .viewer-placeholder svg { opacity: .3; }
+  .viewer-ph-title {
+    font-family: var(--ff-heading);
+    font-size: 36px;
+    color: var(--clr-gold);
+    opacity: .6;
+    letter-spacing: .05em;
+  }
+  .viewer-ph-floor {
+    font-family: var(--ff-heading);
+    font-size: 18px;
+    color: var(--clr-white);
+    border: 1px solid var(--clr-gold-border);
+    padding: 7px 26px;
+    border-radius: 50px;
+    margin-top: 4px;
+  }
+  .viewer-ph-body {
+    font-size: 14px;
+    color: var(--clr-muted);
+    max-width: 400px;
+    line-height: 1.65;
+  }
+
+  /* Zoom controls */
+  .viewer-zoom {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 10;
+  }
+  .zoom-btn {
+    width: 38px; height: 38px;
+    background: rgba(13,13,13,.88);
+    border: 1px solid var(--clr-gold-border);
+    border-radius: 6px;
+    color: var(--clr-white);
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--ease);
+    font-family: var(--ff-body);
+    line-height: 1;
+  }
+  .zoom-btn:hover { background: var(--clr-gold); color: #000; border-color: var(--clr-gold); }
+
+  /* Active floor badge (bottom left) */
+  .floor-badge {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(13,13,13,.88);
+    border: 1px solid var(--clr-gold-border);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--clr-muted);
+    display: none;
+    z-index: 10;
+  }
+  .floor-badge.visible { display: block; }
+  .floor-badge strong { color: var(--clr-gold); }
+
+  @media (max-width: 768px) {
+    .viewer-toolbar { padding: 10px 20px; }
+    .viewer-hints   { display: none; }
+    .toolbar-title  { font-size: 15px; }
+  }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================ NAVBAR -->
+<nav class="navbar">
+  <a class="nav-brand" href="index.html">
+    <img class="nav-logo" src="assets/logo.jpg" alt="VST Fitness World logo">
+    <div class="nav-wordmark">
+      <span class="nav-wordmark-vst">VST</span>
+      <span class="nav-wordmark-sub">FITNESS WORLD</span>
+    </div>
+  </a>
+  <ul class="nav-links" id="navMenu">
+    <li><a class="nav-link" href="index.html">Home</a></li>
+    <li><a class="nav-link active" href="programs.html">Programs</a></li>
+    <li><a class="nav-link" href="trainers.html">Trainers</a></li>
+    <li><a class="nav-link" href="gallery.html">Gallery</a></li>
+    <li><a class="nav-link" href="contact.html">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="trainers.html#membership">Join Now &rarr;</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ============================================================ 3D VIEWER -->
+<div class="viewer-wrap">
+
+  <!-- Toolbar -->
+  <div class="viewer-toolbar">
+    <div class="toolbar-title">
+      EXPLORE <span>VST FITNESS WORLD</span> IN 3D
+    </div>
+
+    <!-- Floor selector (connects to floor models in Parts 2 & 3) -->
+    <div class="floor-selector">
+      <button class="floor-btn" id="btnFirst"  onclick="selectFloor('first')">First Floor</button>
+      <button class="floor-btn" id="btnGround" onclick="selectFloor('ground')">Ground Floor</button>
+    </div>
+
+    <!-- Controls hint -->
+    <div class="viewer-hints">
+      <span class="viewer-hint">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+          <circle cx="7.5" cy="7.5" r="6" stroke="#f5a800" stroke-width="1.5" fill="none"/>
+          <circle cx="7.5" cy="7.5" r="2.5" fill="#f5a800" opacity=".6"/>
+        </svg>
+        Drag to orbit
+      </span>
+      <span class="viewer-hint">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+          <line x1="7.5" y1="1" x2="7.5" y2="14" stroke="#f5a800" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="1" y1="7.5" x2="14" y2="7.5" stroke="#f5a800" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        Scroll to zoom
+      </span>
+      <span class="viewer-hint">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="11" height="11" rx="2" stroke="#f5a800" stroke-width="1.5" fill="none"/>
+          <rect x="5" y="5" width="5"  height="5"  fill="#f5a800" opacity=".4"/>
+        </svg>
+        Right-click to pan
+      </span>
+    </div>
+  </div>
+
+  <!-- Canvas area -->
+  <div class="viewer-canvas">
+    <canvas id="threeCanvas"></canvas>
+
+    <!--
+      PLACEHOLDER OVERLAY
+      This panel will be hidden / replaced when the actual 3D models
+      are loaded in Parts 2 (First Floor) and 3 (Ground Floor).
+    -->
+    <div class="viewer-placeholder" id="viewerPlaceholder">
+      <svg width="90" height="90" viewBox="0 0 90 90" fill="none" aria-hidden="true">
+        <rect x="10" y="35" width="70" height="45" rx="4" stroke="#f5a800" stroke-width="2" fill="none"/>
+        <path d="M10 35 L45 12 L80 35" stroke="#f5a800" stroke-width="2" fill="none"/>
+        <rect x="30" y="52" width="30" height="28" rx="2" stroke="#f5a800" stroke-width="2" fill="none"/>
+        <line x1="45" y1="52" x2="45" y2="80" stroke="#f5a800" stroke-width="1.5"/>
+        <rect x="12" y="40" width="16" height="18" rx="1" stroke="#f5a800" stroke-width="1.5" fill="none"/>
+        <rect x="62" y="40" width="16" height="18" rx="1" stroke="#f5a800" stroke-width="1.5" fill="none"/>
+      </svg>
+      <div class="viewer-ph-title">3D MODEL COMING SOON</div>
+      <div class="viewer-ph-floor" id="phFloorLabel">Select a floor above</div>
+      <p class="viewer-ph-body">
+        3D models will be built in Parts 2 &amp; 3.<br>
+        Select <strong style="color:var(--clr-gold)">First Floor</strong> (Heavy Workouts) or
+        <strong style="color:var(--clr-gold)">Ground Floor</strong> (Leg Workouts) to preview which model loads here.
+      </p>
+    </div>
+
+    <!-- Zoom controls (will drive Three.js camera in Parts 2/3) -->
+    <div class="viewer-zoom">
+      <button class="zoom-btn" id="zoomIn"  title="Zoom in"  aria-label="Zoom in">+</button>
+      <button class="zoom-btn" id="zoomOut" title="Zoom out" aria-label="Zoom out">&minus;</button>
+    </div>
+
+    <!-- Active floor badge (bottom left) -->
+    <div class="floor-badge" id="floorBadge">
+      Viewing: <strong id="floorBadgeText"></strong>
+    </div>
+  </div>
+
+</div>
+
+<!-- Three.js r128 from cdnjs – loaded now, model attached in Parts 2 & 3 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+  /* ---- Mobile nav ---- */
+  document.getElementById('navToggle').addEventListener('click', function () {
+    document.getElementById('navMenu').classList.toggle('open');
+  });
+
+  /* ================================================================
+     FLOOR SELECTOR
+     Switching floor does not load a model yet (Parts 2 & 3).
+     The active floor is stored in `activeFloor` and surfaced via
+     the badge and placeholder text so the UI feels wired up.
+  ================================================================ */
+  var FLOORS = {
+    first:  { label: 'First Floor',  sub: 'Heavy Workouts' },
+    ground: { label: 'Ground Floor', sub: 'Leg Workouts'   }
+  };
+  var activeFloor = null;
+
+  function selectFloor(floor) {
+    if (!FLOORS[floor]) return;
+    activeFloor = floor;
+
+    /* Button states */
+    document.getElementById('btnFirst') .classList.toggle('active', floor === 'first');
+    document.getElementById('btnGround').classList.toggle('active', floor === 'ground');
+
+    /* Placeholder label */
+    var f = FLOORS[floor];
+    document.getElementById('phFloorLabel').textContent = f.label + ' — ' + f.sub;
+
+    /* Bottom badge */
+    var badge = document.getElementById('floorBadge');
+    document.getElementById('floorBadgeText').textContent = f.label + ' (' + f.sub + ')';
+    badge.classList.add('visible');
+
+    /* TODO (Part 2 / 3): load Three.js scene for this floor */
+    /* loadFloorModel(floor); */
+  }
+
+  /* Auto-select from URL param: ?floor=first or ?floor=ground */
+  (function () {
+    var param = new URLSearchParams(window.location.search).get('floor');
+    if (param && FLOORS[param]) selectFloor(param);
+  })();
+
+  /* ================================================================
+     THREE.JS SHELL — empty placeholder scene with grid + gold light
+     Full model is wired up in Parts 2 & 3.
+  ================================================================ */
+  var canvas   = document.getElementById('threeCanvas');
+  var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+
+  var scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0d0d0d);
+  scene.fog         = new THREE.Fog(0x0d0d0d, 30, 80);
+
+  var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 500);
+  camera.position.set(0, 8, 18);
+  camera.lookAt(0, 0, 0);
+
+  /* Lights */
+  scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+  var goldLight = new THREE.PointLight(0xf5a800, 2.0, 60);
+  goldLight.position.set(5, 10, 5);
+  scene.add(goldLight);
+  var fillLight = new THREE.PointLight(0xffffff, 0.5, 60);
+  fillLight.position.set(-8, 6, -6);
+  scene.add(fillLight);
+
+  /* Placeholder grid */
+  var grid = new THREE.GridHelper(24, 24, 0xf5a800, 0x1f1f1f);
+  grid.material.opacity = 0.6;
+  grid.material.transparent = true;
+  scene.add(grid);
+
+  /* Placeholder box to show 3D is active */
+  var boxGeo = new THREE.BoxGeometry(2, 2, 2);
+  var boxMat = new THREE.MeshStandardMaterial({ color: 0xf5a800, wireframe: true });
+  var box    = new THREE.Mesh(boxGeo, boxMat);
+  box.position.y = 1;
+  scene.add(box);
+
+  /* Resize handler */
+  function onResize() {
+    var w = canvas.parentElement.clientWidth;
+    var h = canvas.parentElement.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  onResize();
+  window.addEventListener('resize', onResize);
+
+  /* Render loop */
+  var clock = new THREE.Clock();
+  (function animate() {
+    requestAnimationFrame(animate);
+    var t = clock.getElapsedTime();
+    box.rotation.y = t * 0.4;
+    renderer.render(scene, camera);
+  })();
+
+  /* ----------------------------------------------------------------
+     Zoom controls (operates on camera Z)
+     Parts 2/3 will replace with OrbitControls integration.
+  ---------------------------------------------------------------- */
+  document.getElementById('zoomIn') .addEventListener('click', function () {
+    camera.position.z = Math.max(2,  camera.position.z - 2);
+  });
+  document.getElementById('zoomOut').addEventListener('click', function () {
+    camera.position.z = Math.min(60, camera.position.z + 2);
+  });
+
+  /* ----------------------------------------------------------------
+     Basic orbit drag (mouse only — full OrbitControls in Parts 2/3)
+  ---------------------------------------------------------------- */
+  var isDragging = false, prevX = 0, prevY = 0;
+  var camTheta = 0, camPhi = Math.PI / 6, camRadius = 18;
+
+  function updateCamera() {
+    camera.position.x = camRadius * Math.sin(camTheta) * Math.cos(camPhi);
+    camera.position.y = camRadius * Math.sin(camPhi);
+    camera.position.z = camRadius * Math.cos(camTheta) * Math.cos(camPhi);
+    camera.lookAt(0, 0, 0);
+  }
+
+  canvas.addEventListener('mousedown', function (e) { isDragging = true; prevX = e.clientX; prevY = e.clientY; });
+  window.addEventListener('mouseup',   function ()  { isDragging = false; });
+  window.addEventListener('mousemove', function (e) {
+    if (!isDragging) return;
+    var dx = (e.clientX - prevX) * 0.008;
+    var dy = (e.clientY - prevY) * 0.008;
+    camTheta -= dx;
+    camPhi    = Math.min(Math.max(camPhi - dy, 0.05), Math.PI / 2.2);
+    prevX = e.clientX; prevY = e.clientY;
+    updateCamera();
+  });
+  canvas.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    camRadius = Math.min(Math.max(camRadius + e.deltaY * 0.03, 4), 55);
+    updateCamera();
+  }, { passive: false });
+</script>
+</body>
+</html>

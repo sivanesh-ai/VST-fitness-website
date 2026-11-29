@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programs – VST Fitness World</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="site-config.js"></script>
+  <style>
+    /* ==============================================================
+       PROGRAMS PAGE EXACT REPLICA (Target: 1672px x 1831px)
+       ============================================================== */
+
+    /* -------------------------------------------------------------- HERO */
+    .prog-hero {
+      position: relative;
+      width: 100%;
+      height: 648px;
+      /* y: 78px -> 726px */
+      background: var(--clr-bg);
+      overflow: hidden;
+    }
+
+    /* Right side artwork: cable machine with warm neon light */
+    .prog-hero-art {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 962px;
+      height: 648px;
+      background: url('assets/programs-hero-machine.jpg') no-repeat right center / cover;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 180px);
+      mask-image: linear-gradient(to right, transparent 0%, black 180px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .prog-hero-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 1672px;
+      margin: 0 auto;
+      padding: 104px var(--gap) 0 var(--gap);
+      z-index: 2;
+    }
+
+    .prog-hero-content {
+      max-width: 700px;
+    }
+
+    .prog-label {
+      font-family: var(--ff-heading);
+      font-size: 14.5px;
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      color: var(--clr-orange);
+      margin-bottom: 14px;
+    }
+
+    .prog-h1 {
+      font-family: var(--ff-heading);
+      font-size: 84px;
+      font-weight: 900;
+      font-style: italic;
+      line-height: 0.98;
+      text-transform: uppercase;
+      color: var(--clr-white);
+      letter-spacing: -0.01em;
+      margin-bottom: 22px;
+    }
+
+    .prog-h1 .orange {
+      color: var(--clr-orange);
+      display: block;
+    }
+
+    .prog-sub {
+      font-family: var(--ff-body);
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--clr-muted);
+      margin-bottom: 34px;
+    }
+
+    .prog-hero-btn {
+      margin-bottom: 46px;
+    }
+
+    .prog-hero-btn .btn-primary {
+      padding: 15px 38px;
+      font-size: 16px;
+    }
+
+    /* Stats row */
+    .prog-stats {
+      display: flex;
+      align-items: center;
+    }
+
+    .prog-stat {
+      display: flex;
+      flex-direction: column;
+      padding-right: 56px;
+      margin-right: 56px;
+      position: relative;
+    }
+
+    .prog-stat:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 52px;
+      width: 1px;
+      background: var(--clr-border-dark);
+    }
+
+    .prog-stat:last-child {
+      padding-right: 0;
+      margin-right: 0;
+    }
+
+    .prog-stat-num {
+      font-family: var(--ff-heading);
+      font-size: 46px;
+      font-weight: 800;
+      color: var(--clr-orange);
+      line-height: 1;
+    }
+
+    .prog-stat-lbl {
+      font-family: var(--ff-body);
+      font-size: 14px;
+      color: var(--clr-muted);
+      margin-top: 5px;
+      white-space: nowrap;
+    }
+
+    /* -------------------------------------------------------------- PROGRAM TYPES STRIP */
+    .prog-types-strip {
+      width: 100%;
+      height: 200px;
+      /* y: 726px -> 926px */
+      background: var(--clr-bg-feat);
+      border-top: 1px solid var(--clr-border-dark);
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .prog-types-container {
+      width: 100%;
+      max-width: 1672px;
+      margin: 0 auto;
+      padding: 0 var(--gap);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+    }
+
+    .prog-type-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      position: relative;
+      text-align: center;
+    }
+
+    .prog-type-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 64px;
+      width: 1px;
+      background: var(--clr-border-dark);
+    }
+
+    .prog-type-icon {
+      color: var(--clr-orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 66px;
+    }
+
+    .prog-type-name {
+      font-family: var(--ff-heading);
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--clr-white);
+      letter-spacing: 0.02em;
+    }
+
+    /* Authentic glowing divider line cropped directly from reference */
+    .strip-glow-divider {
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      right: 0;
+      height: 20px;
+      background: url('assets/programs-glow-divider.png') no-repeat center / 100% 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* -------------------------------------------------------------- 3D TEASER SECTION */
+    .prog-3d-sec {
+      display: none;
+      position: relative;
+      width: 100%;
+      height: 904px;
+      /* y: 927px -> 1831px */
+      background: var(--clr-bg);
+      overflow: hidden;
+    }
+
+    /* Right side photographic artwork with 360 badge */
+    .prog-3d-art {
+      display: none;
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 912px;
+      height: 904px;
+      background: url('assets/programs-3d-tour.jpg') no-repeat right center / cover;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 180px);
+      mask-image: linear-gradient(to right, transparent 0%, black 180px);
+      z-index: 1;
+      display: block;
+      cursor: pointer;
+      transition: box-shadow var(--ease);
+    }
+
+    .prog-3d-art:hover,
+    .prog-3d-art:focus-visible {
+      box-shadow: 0 0 24px rgba(255, 151, 0, 0.4);
+    }
+
+    /* Far-left diagonal orange neon accent line */
+    .prog-3d-sec::before {
+      content: '';
+      position: absolute;
+      left: -90px;
+      top: 90px;
+      width: 4px;
+      height: 620px;
+      background: linear-gradient(to bottom, transparent, var(--clr-orange) 30%, var(--clr-orange) 70%, transparent);
+      box-shadow: 0 0 20px var(--clr-orange);
+      transform: rotate(-45deg);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .prog-3d-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 1672px;
+      margin: 0 auto;
+      padding: 135px var(--gap) 0 var(--gap);
+      z-index: 2;
+    }
+
+    .prog-3d-content {
+      max-width: 460px;
+    }
+
+    .prog-3d-label {
+      font-family: var(--ff-heading);
+      font-size: 14.5px;
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      color: var(--clr-orange);
+      margin-bottom: 14px;
+    }
+
+    .prog-3d-h2 {
+      font-family: var(--ff-heading);
+      font-size: 88px;
+      font-weight: 900;
+      font-style: italic;
+      line-height: 0.98;
+      text-transform: uppercase;
+      color: var(--clr-white);
+      letter-spacing: -0.01em;
+      margin-bottom: 22px;
+    }
+
+    .prog-3d-h2 .orange {
+      color: var(--clr-orange);
+    }
+
+    .prog-3d-desc {
+      font-family: var(--ff-body);
+      font-size: 16.5px;
+      line-height: 1.6;
+      color: var(--clr-muted);
+      margin-bottom: 44px;
+    }
+
+    /* Floor selector list */
+    .prog-floors-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .prog-floor-item {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      text-decoration: none;
+      transition: transform var(--ease);
+    }
+
+    .prog-floor-item:hover {
+      transform: translateX(4px);
+    }
+
+    .prog-floor-btn-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all var(--ease);
+    }
+
+    /* Primary floor: First Floor (orange border, orange arrow) */
+    .prog-floor-item.primary .prog-floor-btn-icon {
+      border: 2px solid var(--clr-orange);
+      color: var(--clr-orange);
+      box-shadow: 0 0 15px rgba(255, 151, 0, 0.25);
+    }
+
+    .prog-floor-item.primary:hover .prog-floor-btn-icon {
+      background: var(--clr-orange);
+      color: #000000;
+    }
+
+    /* Secondary floor: Ground Floor (white outline) */
+    .prog-floor-item.secondary .prog-floor-btn-icon {
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      color: var(--clr-white);
+    }
+
+    .prog-floor-item.secondary:hover .prog-floor-btn-icon {
+      background: var(--clr-white);
+      color: #000000;
+    }
+
+    .prog-floor-btn-icon svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+      margin-left: 3px;
+    }
+
+    .prog-floor-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .prog-floor-title {
+      font-family: var(--ff-heading);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--clr-white);
+      line-height: 1.2;
+    }
+
+    .prog-floor-sub {
+      font-family: var(--ff-body);
+      font-size: 14.5px;
+      color: var(--clr-muted);
+      margin-top: 2px;
+    }
+
+    /* -------------------------------------------------------------- RESPONSIVE QUERIES */
+    @media (max-width: 1400px) {
+      .prog-hero-art {
+        width: 55%;
+      }
+
+      .prog-3d-art {
+        width: 55%;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .prog-hero {
+        height: auto;
+        padding: 50px 0;
+      }
+
+      .prog-hero-art {
+        display: none;
+      }
+
+      .prog-types-strip {
+        height: auto;
+        padding: 30px 0;
+      }
+
+      .prog-types-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+      }
+
+      .prog-type-item:not(:last-child)::after {
+        display: none;
+      }
+
+      .prog-3d-sec {
+        height: auto;
+        padding: 50px 0;
+      }
+
+      .prog-3d-art {
+        position: relative;
+        width: 100%;
+        height: 400px;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .prog-types-container {
+        grid-template-columns: 1fr;
+      }
+
+      .prog-h1 {
+        font-size: 44px;
+      }
+
+      .prog-3d-h2 {
+        font-size: 52px;
+      }
+
+      .prog-stats {
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .prog-stat:not(:last-child)::after {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================ NAVBAR -->
+  <header class="navbar">
+    <a class="nav-brand" href="index.html">
+      <img class="nav-logo" src="assets/logo-nav.png" alt="VST Logo">
+      <div class="nav-wordmark">
+        <span class="nav-wordmark-vst">VST</span>
+        <span class="nav-wordmark-sub">FITNESS WORLD</span>
+      </div>
+    </a>
+
+    <nav>
+      <ul class="nav-links" id="navMenu">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link active" href="programs.html">Programs</a></li>
+        <li><a class="nav-link" href="trainers.html">Trainers</a></li>
+        <li><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Reference shows 'Join Now →' with arrow on Programs page -->
+    <a class="nav-cta" href="trainers.html#membership">Join Now &rarr;</a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- ============================================================ HERO -->
+  <section class="prog-hero">
+    <div class="prog-hero-art" aria-hidden="true"></div>
+
+    <div class="prog-hero-container">
+      <div class="prog-hero-content">
+        <p class="prog-label">OUR PROGRAMS</p>
+        <h1 class="prog-h1">
+          TRAINING<br>
+          <span class="orange">PROGRAMS</span>
+        </h1>
+        <p class="prog-sub">Structured workouts for every fitness goal</p>
+
+        <div class="prog-hero-btn">
+          <a class="btn btn-primary" href="#types">Explore Programs &rarr;</a>
+        </div>
+
+        <div class="prog-stats">
+          <div class="prog-stat">
+            <span class="prog-stat-num">4+</span>
+            <span class="prog-stat-lbl">Programs</span>
+          </div>
+          <div class="prog-stat">
+            <span class="prog-stat-num">10+</span>
+            <span class="prog-stat-lbl">Training Plans</span>
+          </div>
+          <div class="prog-stat">
+            <span class="prog-stat-num">100%</span>
+            <span class="prog-stat-lbl">Goal Focused</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ PROGRAM TYPES STRIP -->
+  <section class="prog-types-strip" id="types">
+    <div class="prog-types-container">
+
+      <!-- 1. Muscle Building -->
+      <div class="prog-type-item">
+        <div class="prog-type-icon">
+          <svg width="74" height="46" viewBox="0 0 74 46" fill="none" stroke="currentColor" stroke-width="3.4"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="11" width="8" height="24" rx="3" />
+            <rect x="61" y="11" width="8" height="24" rx="3" />
+            <rect x="13" y="14" width="7" height="18" rx="2" />
+            <rect x="54" y="14" width="7" height="18" rx="2" />
+            <line x1="20" y1="23" x2="54" y2="23" stroke-width="4.2" />
+          </svg>
+        </div>
+        <span class="prog-type-name">Muscle Building</span>
+      </div>
+
+      <!-- 2. Fat Loss -->
+      <div class="prog-type-item">
+        <div class="prog-type-icon">
+          <svg width="56" height="64" viewBox="0 0 56 64" fill="none">
+            <path d="M28 4C28 4 48 24 48 42C48 53 39 62 28 62C17 62 8 53 8 42C8 31 19 18 28 4Z" fill="currentColor" />
+            <path d="M28 26C28 26 37 36 37 44C37 49 33 53 28 53C23 53 19 49 19 44C19 38 24 32 28 26Z"
+              fill="var(--clr-bg-feat)" />
+          </svg>
+        </div>
+        <span class="prog-type-name">Fat Loss</span>
+      </div>
+
+      <!-- 3. Strength Training -->
+      <div class="prog-type-item">
+        <div class="prog-type-icon">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="31" cy="33" r="23" />
+            <circle cx="31" cy="33" r="14" />
+            <circle cx="31" cy="33" r="5" fill="currentColor" />
+            <line x1="42" y1="22" x2="57" y2="7" />
+            <path d="M48 7h9v9" />
+          </svg>
+        </div>
+        <span class="prog-type-name">Strength Training</span>
+      </div>
+
+      <!-- 4. Mobility & Fitness -->
+      <div class="prog-type-item">
+        <div class="prog-type-icon">
+          <svg width="68" height="60" viewBox="0 0 68 60" fill="none" stroke="currentColor" stroke-width="3"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M34 50C22 43 11 35 11 24c0-9 8-15 23-11 15-4 23 2 23 11 0 11-11 19-23 26z" />
+            <path d="M34 50c-6-10-9-20-6-29 3-8 9-10 6-12-3 2 2 4 5 12 3 9 0 19-5 29z" />
+            <path d="M34 50c6-10 9-20 6-29-3-8-9-10-6-12 3 2-2 4-5 12-3 9 0 19 5 29z" />
+          </svg>
+        </div>
+        <span class="prog-type-name">Mobility &amp; Fitness</span>
+      </div>
+
+    </div>
+
+    <!-- Authentic glowing divider line -->
+    <div class="strip-glow-divider" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============================================================ PROGRAM DETAIL CARDS -->
+  <section class="prog-details-sec" id="programs-grid" aria-labelledby="progCardsHeading">
+    <div class="prog-content-container">
+      <div class="prog-section-header">
+        <p class="prog-section-label">WHAT WE OFFER</p>
+        <h2 id="progCardsHeading" class="prog-section-h2">
+          FIND YOUR <span class="orange">PROGRAM</span>
+        </h2>
+      </div>
+
+      <div class="prog-cards-grid">
+        <!-- 1. Muscle Building -->
+        <article class="prog-detail-card">
+          <div class="prog-card-icon" aria-hidden="true">
+            <svg width="60" height="38" viewBox="0 0 74 46" fill="none" stroke="currentColor" stroke-width="3.4"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="11" width="8" height="24" rx="3" />
+              <rect x="61" y="11" width="8" height="24" rx="3" />
+              <rect x="13" y="14" width="7" height="18" rx="2" />
+              <rect x="54" y="14" width="7" height="18" rx="2" />
+              <line x1="20" y1="23" x2="54" y2="23" stroke-width="4.2" />
+            </svg>
+          </div>
+          <h3 class="prog-card-title">Muscle Building</h3>
+          <p class="prog-card-desc">Progressive strength work for size and shape.</p>
+          <ul class="prog-card-bullets">
+            <li>Free weights and machines</li>
+            <li>Guided workout splits</li>
+            <li>Progress tracking with your trainer</li>
+          </ul>
+          <a href="https://wa.me/919884608241?text=Hello%20VST%20Fitness%20World%2C%20I%20would%20like%20to%20ask%20about%20the%20Muscle%20Building%20program."
+            target="_blank" rel="noopener" class="prog-card-wa" data-program="Muscle Building">
+            Ask on WhatsApp &rarr;
+          </a>
+        </article>
+
+        <!-- 2. Fat Loss -->
+        <article class="prog-detail-card">
+          <div class="prog-card-icon" aria-hidden="true">
+            <svg width="42" height="48" viewBox="0 0 56 64" fill="none">
+              <path d="M28 4C28 4 48 24 48 42C48 53 39 62 28 62C17 62 8 53 8 42C8 31 19 18 28 4Z" fill="currentColor" />
+              <path d="M28 26C28 26 37 36 37 44C37 49 33 53 28 53C23 53 19 49 19 44C19 38 24 32 28 26Z"
+                fill="#0d0d0d" />
+            </svg>
+          </div>
+          <h3 class="prog-card-title">Fat Loss</h3>
+          <p class="prog-card-desc">Structured training to burn fat and keep muscle.</p>
+          <ul class="prog-card-bullets">
+            <li>Cardio and strength mix</li>
+            <li>Diet guidance on higher plans</li>
+            <li>Regular check-ins</li>
+          </ul>
+          <a href="https://wa.me/919884608241?text=Hello%20VST%20Fitness%20World%2C%20I%20would%20like%20to%20ask%20about%20the%20Fat%20Loss%20program."
+            target="_blank" rel="noopener" class="prog-card-wa" data-program="Fat Loss">
+            Ask on WhatsApp &rarr;
+          </a>
+        </article>
+
+        <!-- 3. Strength Training -->
+        <article class="prog-detail-card">
+          <div class="prog-card-icon" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="31" cy="33" r="23" />
+              <circle cx="31" cy="33" r="14" />
+              <circle cx="31" cy="33" r="5" fill="currentColor" />
+              <line x1="42" y1="22" x2="57" y2="7" />
+              <path d="M48 7h9v9" />
+            </svg>
+          </div>
+          <h3 class="prog-card-title">Strength Training</h3>
+          <p class="prog-card-desc">Build raw strength with proper technique.</p>
+          <ul class="prog-card-bullets">
+            <li>Power rack and plate-loaded machines</li>
+            <li>Technique coaching</li>
+            <li>Safe progression</li>
+          </ul>
+          <a href="https://wa.me/919884608241?text=Hello%20VST%20Fitness%20World%2C%20I%20would%20like%20to%20ask%20about%20the%20Strength%20Training%20program."
+            target="_blank" rel="noopener" class="prog-card-wa" data-program="Strength Training">
+            Ask on WhatsApp &rarr;
+          </a>
+        </article>
+
+        <!-- 4. Mobility and Fitness -->
+        <article class="prog-detail-card">
+          <div class="prog-card-icon" aria-hidden="true">
+            <svg width="50" height="44" viewBox="0 0 68 60" fill="none" stroke="currentColor" stroke-width="3"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M34 50C22 43 11 35 11 24c0-9 8-15 23-11 15-4 23 2 23 11 0 11-11 19-23 26z" />
+              <path d="M34 50c-6-10-9-20-6-29 3-8 9-10 6-12-3 2 2 4 5 12 3 9 0 19-5 29z" />
+              <path d="M34 50c6-10 9-20 6-29-3-8-9-10-6-12 3 2-2 4-5 12-3 9 0 19 5 29z" />
+            </svg>
+          </div>
+          <h3 class="prog-card-title">Mobility and Fitness</h3>
+          <p class="prog-card-desc">Move better, recover faster, stay injury free.</p>
+          <ul class="prog-card-bullets">
+            <li>Stretching and mobility work</li>
+            <li>Beginner friendly</li>
+            <li>Flexible timings</li>
+          </ul>
+          <a href="https://wa.me/919884608241?text=Hello%20VST%20Fitness%20World%2C%20I%20would%20like%20to%20ask%20about%20the%20Mobility%20and%20Fitness%20program."
+            target="_blank" rel="noopener" class="prog-card-wa" data-program="Mobility and Fitness">
+            Ask on WhatsApp &rarr;
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ HOW IT WORKS -->
+  <section class="prog-steps-sec" aria-labelledby="progStepsHeading">
+    <div class="prog-content-container">
+      <div class="prog-section-header">
+        <h2 id="progStepsHeading" class="prog-section-h2">
+          START IN <span class="orange">3 STEPS</span>
+        </h2>
+      </div>
+
+      <div class="prog-steps-grid">
+        <!-- Step 1 -->
+        <div class="prog-step-item">
+          <span class="prog-step-num">01</span>
+          <h3 class="prog-step-text">Visit or message us</h3>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="prog-step-item">
+          <span class="prog-step-num">02</span>
+          <h3 class="prog-step-text">Meet your trainer and set your goal</h3>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="prog-step-item">
+          <span class="prog-step-num">03</span>
+          <h3 class="prog-step-text">Follow your plan and track progress</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ PLANS CTA BAND -->
+  <section class="prog-cta-sec" aria-labelledby="progCtaHeading">
+    <div class="prog-content-container">
+      <div class="prog-cta-panel">
+        <!-- Diagonal orange neon accent line -->
+        <svg class="prog-cta-neon-svg" viewBox="0 0 1456 260" fill="none" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="progCtaNeonFade" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#ff9700" stop-opacity="0" />
+              <stop offset="25%" stop-color="#ff9700" stop-opacity="0.6" />
+              <stop offset="70%" stop-color="#ffd27a" stop-opacity="0.8" />
+              <stop offset="100%" stop-color="#ff9700" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <line x1="0" y1="230" x2="1456" y2="30" stroke="url(#progCtaNeonFade)" stroke-width="2" />
+        </svg>
+
+        <div class="prog-cta-content">
+          <h2 id="progCtaHeading" class="prog-cta-h2">READY TO START?</h2>
+          <p class="prog-cta-sub">Choose a membership that fits your goal.</p>
+          <div class="prog-cta-actions">
+            <a href="trainers.html#membership" class="btn-prog-primary">View Plans</a>
+            <a href="https://wa.me/919884608241?text=Hello%20VST%20Fitness%20World%2C%20I%20would%20like%20to%20enquire%20about%20membership%20plans."
+              target="_blank" rel="noopener" class="btn-prog-outlined" id="progCtaWa">Chat on WhatsApp</a>
+          </div>
+          <p class="prog-cta-hours">Mon to Sat 6 AM to 10 PM, Sunday 6 AM to 10 AM</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 3D SECTION (HIDDEN) -->
+  <section class="prog-3d-sec" style="display: none;" aria-hidden="true">
+    <!-- Right side photographic artwork with 360 badge -->
+    <div class="prog-3d-art" aria-hidden="true"></div>
+
+    <div class="prog-3d-container">
+      <div class="prog-3d-content">
+        <p class="prog-3d-label">EXPLORE OUR GYM</p>
+        <h2 class="prog-3d-h2">
+          IN <span class="orange">3D</span>
+        </h2>
+        <p class="prog-3d-desc">
+          Take a virtual tour and explore our training spaces.
+        </p>
+
+        <!-- Floor selector links -->
+        <div class="prog-floors-list">
+          <!-- First Floor -->
+          <div class="prog-floor-item primary">
+            <div class="prog-floor-btn-icon">
+              <svg viewBox="0 0 14 16">
+                <polygon points="2,1 13,8 2,15" />
+              </svg>
+            </div>
+            <div class="prog-floor-info">
+              <span class="prog-floor-title">First Floor</span>
+              <span class="prog-floor-sub">Heavy Workouts</span>
+            </div>
+          </div>
+
+          <!-- Ground Floor -->
+          <div class="prog-floor-item secondary">
+            <div class="prog-floor-btn-icon">
+              <svg viewBox="0 0 14 16">
+                <polygon points="2,1 13,8 2,15" />
+              </svg>
+            </div>
+            <div class="prog-floor-info">
+              <span class="prog-floor-title">Ground Floor</span>
+              <span class="prog-floor-sub">Leg Workouts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo" src="assets/logo-hd.png" alt="VST Fitness World logo" width="56" height="56">
+        <div class="footer-wordmark">
+          <div class="footer-vst">VST</div>
+          <div class="footer-name">FITNESS WORLD</div>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="programs.html" class="active">Programs</a>
+        <a href="trainers.html">Trainers</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <p class="footer-copy">&copy; 2026 <strong>VST Fitness World</strong>. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('navToggle').addEventListener('click', function () {
+      document.getElementById('navMenu').classList.toggle('open');
+    });
+
+    // Configure WhatsApp links using SITE_CONFIG
+    (function () {
+      var waNumber = (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.whatsapp) ? SITE_CONFIG.whatsapp : '919884608241';
+      document.querySelectorAll('.prog-card-wa').forEach(function (link) {
+        var prog = link.getAttribute('data-program') || '';
+        var msg = encodeURIComponent('Hello VST Fitness World, I would like to ask about the ' + prog + ' program.');
+        link.href = 'https://wa.me/' + waNumber + '?text=' + msg;
+      });
+      var ctaWa = document.getElementById('progCtaWa');
+      if (ctaWa) {
+        var ctaMsg = encodeURIComponent('Hello VST Fitness World, I would like to enquire about membership plans.');
+        ctaWa.href = 'https://wa.me/' + waNumber + '?text=' + ctaMsg;
+      }
+    })();
+  </script>
+</body>
+
+</html>
