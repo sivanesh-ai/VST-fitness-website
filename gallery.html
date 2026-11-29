@@ -27,10 +27,11 @@
         <li><a class="nav-link" href="trainers.html">Trainers</a></li>
         <li><a class="nav-link active" href="gallery.html">Gallery</a></li>
         <li><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-mobile-cta-item"><a class="btn-nav-mobile" href="trainers.html#membership">Join Now</a></li>
       </ul>
     </nav>
     <a class="nav-cta" href="trainers.html#membership">Join Now &rarr;</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </header>
@@ -53,9 +54,7 @@
       <h1 class="gallery-hero-h1">
         INSIDE <span class="orange">VST</span>
       </h1>
-      <p class="gallery-hero-sub">
-        Step inside VST Fitness World. Experience world-class strength floors, cardio suites, and luxury amenities built for transformation.
-      </p>
+      <p class="gallery-hero-sub">Step inside VST Fitness World.</p>
       <div class="gallery-hero-ctas">
         <button id="btnHeroPlayTour" class="btn-play-tour" type="button" aria-label="Start gallery tour slideshow">
           <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -294,5 +293,32 @@
 
   <!-- ============================================================ SCRIPTS -->
   <script src="gallery.js"></script>
+  <script>
+    (function () {
+      var navToggle = document.getElementById('navToggle');
+      var navMenu = document.getElementById('navMenu');
+      if (navToggle && navMenu) {
+        function toggleNav(force) {
+          var open = typeof force === 'boolean' ? force : !navMenu.classList.contains('open');
+          navMenu.classList.toggle('open', open);
+          navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        navToggle.addEventListener('click', function (e) {
+          e.stopPropagation();
+          toggleNav();
+        });
+        navMenu.addEventListener('click', function (e) {
+          if (e.target.closest('a')) {
+            toggleNav(false);
+          }
+        });
+        document.addEventListener('click', function (e) {
+          if (navMenu.classList.contains('open') && !navMenu.contains(e.target) && !navToggle.contains(e.target)) {
+            toggleNav(false);
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

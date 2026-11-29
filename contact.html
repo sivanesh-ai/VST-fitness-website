@@ -491,50 +491,94 @@
     }
 
     /* -------------------------------------------------------------- RESPONSIVE QUERIES */
-    @media (max-width: 900px) {
-      .contact-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
+    @media (max-width: 768px) {
+      .contact-hero {
+        padding: 48px 0 32px;
+      }
+
+      .contact-container {
+        padding: 0 20px !important;
       }
 
       .contact-h1 {
-        font-size: 48px;
+        font-size: 42px;
+        line-height: 1.1;
+      }
+
+      .contact-sub {
+        font-size: 16px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        width: 100%;
+      }
+
+      .contact-left,
+      .contact-right {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .contact-cards {
+        grid-template-columns: 1fr;
+        width: 100%;
+        gap: 16px;
+      }
+
+      .contact-card {
+        width: 100%;
+      }
+
+      .contact-quick-actions {
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+      }
+
+      .contact-cta-wa,
+      .contact-cta-call {
+        width: 100%;
+        min-height: 48px;
+        justify-content: center;
+      }
+
+      .contact-form-card {
+        width: 100%;
+        padding: 32px 20px;
+      }
+
+      .contact-submit-btn {
+        width: 100%;
+        min-height: 48px;
+        justify-content: center;
+      }
+
+      .contact-map-sec {
+        width: 100%;
+        margin-top: 48px;
       }
 
       .contact-map-header {
         flex-direction: column;
         align-items: flex-start;
-      }
-
-      .contact-map-frame-wrap iframe {
-        height: 340px;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .contact-hero {
-        padding: 44px 0 32px;
-      }
-
-      .contact-h1 {
-        font-size: 38px;
-      }
-
-      .contact-cards {
-        grid-template-columns: 1fr;
         gap: 16px;
       }
 
-      .contact-quick-actions {
-        flex-direction: column;
+      .contact-map-btn {
+        width: 100%;
+        min-height: 48px;
+        justify-content: center;
+        align-self: stretch;
       }
 
-      .contact-form-card {
-        padding: 24px 18px;
+      .contact-map-frame-wrap {
+        height: 320px;
       }
 
       .contact-map-frame-wrap iframe {
-        height: 280px;
+        height: 320px;
       }
     }
 
@@ -574,12 +618,13 @@
         <li><a class="nav-link" href="trainers.html">Trainers</a></li>
         <li><a class="nav-link" href="gallery.html">Gallery</a></li>
         <li><a class="nav-link active" href="contact.html">Contact</a></li>
+        <li class="nav-mobile-cta-item"><a class="btn-nav-mobile" href="trainers.html#membership">Join Now</a></li>
       </ul>
     </nav>
 
     <a class="nav-cta" href="trainers.html#membership">Join Now &rarr;</a>
 
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </header>
@@ -809,13 +854,31 @@
   <!-- ============================================================ SCRIPT -->
   <script>
     // Navigation menu toggle
-    const navToggle = document.getElementById('navToggle');
-    const navMenu = document.getElementById('navMenu');
-    if (navToggle && navMenu) {
-      navToggle.addEventListener('click', function () {
-        navMenu.classList.toggle('open');
-      });
-    }
+    (function () {
+      var navToggle = document.getElementById('navToggle');
+      var navMenu = document.getElementById('navMenu');
+      if (navToggle && navMenu) {
+        function toggleNav(force) {
+          var open = typeof force === 'boolean' ? force : !navMenu.classList.contains('open');
+          navMenu.classList.toggle('open', open);
+          navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        navToggle.addEventListener('click', function (e) {
+          e.stopPropagation();
+          toggleNav();
+        });
+        navMenu.addEventListener('click', function (e) {
+          if (e.target.closest('a')) {
+            toggleNav(false);
+          }
+        });
+        document.addEventListener('click', function (e) {
+          if (navMenu.classList.contains('open') && !navMenu.contains(e.target) && !navToggle.contains(e.target)) {
+            toggleNav(false);
+          }
+        });
+      }
+    })();
 
     // Dynamic hydration from SITE_CONFIG
     (function () {

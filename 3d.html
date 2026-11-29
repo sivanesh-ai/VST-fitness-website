@@ -193,9 +193,10 @@
     <li><a class="nav-link" href="trainers.html">Trainers</a></li>
     <li><a class="nav-link" href="gallery.html">Gallery</a></li>
     <li><a class="nav-link" href="contact.html">Contact</a></li>
+    <li class="nav-mobile-cta-item"><a class="btn-nav-mobile" href="trainers.html#membership">Join Now</a></li>
   </ul>
   <a class="nav-cta" href="trainers.html#membership">Join Now &rarr;</a>
-  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
 </nav>
@@ -287,9 +288,31 @@
 
 <script>
   /* ---- Mobile nav ---- */
-  document.getElementById('navToggle').addEventListener('click', function () {
-    document.getElementById('navMenu').classList.toggle('open');
-  });
+  (function () {
+    var navToggle = document.getElementById('navToggle');
+    var navMenu = document.getElementById('navMenu');
+    if (navToggle && navMenu) {
+      function toggleNav(force) {
+        var open = typeof force === 'boolean' ? force : !navMenu.classList.contains('open');
+        navMenu.classList.toggle('open', open);
+        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      navToggle.addEventListener('click', function (e) {
+        e.stopPropagation();
+        toggleNav();
+      });
+      navMenu.addEventListener('click', function (e) {
+        if (e.target.closest('a')) {
+          toggleNav(false);
+        }
+      });
+      document.addEventListener('click', function (e) {
+        if (navMenu.classList.contains('open') && !navMenu.contains(e.target) && !navToggle.contains(e.target)) {
+          toggleNav(false);
+        }
+      });
+    }
+  })();
 
   /* ================================================================
      FLOOR SELECTOR

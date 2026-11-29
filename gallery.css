@@ -997,8 +997,8 @@ body.lightbox-locked {
   .lb-next { right: 10px; }
 }
 
-/* Mobile (max-width: 640px) */
-@media (max-width: 640px) {
+/* Mobile (max-width: 768px) */
+@media (max-width: 768px) {
   .gallery-hero {
     min-height: 400px;
   }
@@ -1016,19 +1016,33 @@ body.lightbox-locked {
   }
 
   .gallery-filter-sec {
-    padding: 28px 16px 20px;
+    padding: 24px 20px 16px;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .filter-bar {
-    width: 100%;
-    justify-content: space-between;
+    width: max-content;
+    max-width: 100%;
+    margin: 0 auto;
+    display: inline-flex;
+    justify-content: flex-start;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+
+  .filter-bar::-webkit-scrollbar {
+    display: none;
   }
 
   .filter-tab-btn {
-    padding: 9px 14px;
-    font-size: 12px;
-    flex: 1;
+    padding: 10px 18px;
+    font-size: 13px;
+    white-space: nowrap;
+    flex-shrink: 0;
     text-align: center;
   }
 

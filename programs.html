@@ -439,26 +439,82 @@
       }
     }
 
-    @media (max-width: 640px) {
-      .prog-types-container {
-        grid-template-columns: 1fr;
+    @media (max-width: 768px) {
+      .prog-hero {
+        height: auto;
+        padding: 48px 0 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
       }
-
+      .prog-hero-container {
+        order: 1;
+        padding: 0 20px !important;
+      }
+      .prog-hero-content {
+        max-width: 100%;
+      }
       .prog-h1 {
-        font-size: 44px;
+        font-size: 42px;
+        line-height: 1.1;
       }
-
-      .prog-3d-h2 {
-        font-size: 52px;
+      .prog-sub {
+        font-size: 16px;
+        margin-bottom: 24px;
       }
-
+      .prog-hero-btn {
+        margin-bottom: 24px;
+      }
+      .prog-hero-btn .btn {
+        width: 100%;
+        min-height: 48px;
+        justify-content: center;
+      }
       .prog-stats {
-        flex-wrap: wrap;
-        gap: 20px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 12px;
+        margin-bottom: 0;
+      }
+      .prog-stat {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .prog-stat:not(:last-child)::after {
+        display: none !important;
+      }
+      .prog-stat-num {
+        font-size: 28px;
+      }
+      .prog-stat-lbl {
+        font-size: 13px;
+        white-space: normal;
+      }
+      .prog-hero-art {
+        order: 2;
+        display: block !important;
+        position: relative;
+        width: calc(100% + 40px);
+        margin: 28px -20px 0 -20px;
+        height: 220px;
+        background: url('assets/programs-hero-machine.jpg') no-repeat center center / cover;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
       }
 
-      .prog-stat:not(:last-child)::after {
-        display: none;
+      .prog-types-strip {
+        height: auto;
+        padding: 48px 0;
+      }
+      .prog-types-container {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 24px 16px;
+        padding: 0 20px !important;
+      }
+      .prog-type-item:not(:last-child)::after {
+        display: none !important;
       }
     }
   </style>
@@ -483,13 +539,14 @@
         <li><a class="nav-link" href="trainers.html">Trainers</a></li>
         <li><a class="nav-link" href="gallery.html">Gallery</a></li>
         <li><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-mobile-cta-item"><a class="btn-nav-mobile" href="trainers.html#membership">Join Now</a></li>
       </ul>
     </nav>
 
     <!-- Reference shows 'Join Now →' with arrow on Programs page -->
     <a class="nav-cta" href="trainers.html#membership">Join Now &rarr;</a>
 
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </header>
@@ -834,9 +891,31 @@
   </footer>
 
   <script>
-    document.getElementById('navToggle').addEventListener('click', function () {
-      document.getElementById('navMenu').classList.toggle('open');
-    });
+    (function () {
+      var navToggle = document.getElementById('navToggle');
+      var navMenu = document.getElementById('navMenu');
+      if (navToggle && navMenu) {
+        function toggleNav(force) {
+          var open = typeof force === 'boolean' ? force : !navMenu.classList.contains('open');
+          navMenu.classList.toggle('open', open);
+          navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        navToggle.addEventListener('click', function (e) {
+          e.stopPropagation();
+          toggleNav();
+        });
+        navMenu.addEventListener('click', function (e) {
+          if (e.target.closest('a')) {
+            toggleNav(false);
+          }
+        });
+        document.addEventListener('click', function (e) {
+          if (navMenu.classList.contains('open') && !navMenu.contains(e.target) && !navToggle.contains(e.target)) {
+            toggleNav(false);
+          }
+        });
+      }
+    })();
 
     // Configure WhatsApp links using SITE_CONFIG
     (function () {
